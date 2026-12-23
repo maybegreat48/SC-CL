@@ -23,8 +23,8 @@ class Generator(object):
     def GeneratePrologue(self):
 
         self.implementationContent += \
-            """
-/*===- Generated file -------------------------------------------*- C++ -*-===*\
+            r"""
+/*===- Generated file -------------------------------------------*- C++ -*-===*
 |*                                                                            *|
 |* Introspection of available AST node SourceLocations                        *|
 |*                                                                            *|
