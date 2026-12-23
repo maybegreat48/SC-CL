@@ -53,7 +53,7 @@ else()
   endforeach()
 
   add_custom_command(
-      COMMENT Generate ASTNodeAPI.json
+      COMMENT "Generate ASTNodeAPI.json"
       OUTPUT ${CMAKE_CURRENT_BINARY_DIR}/ASTNodeAPI.json
       DEPENDS clang-ast-dump clang-resource-headers
       COMMAND
@@ -74,7 +74,7 @@ else()
   )
 
   add_custom_command(
-      COMMENT Generate NodeIntrospection.inc
+      COMMENT "Generate NodeIntrospection.inc"
       OUTPUT ${BINARY_INCLUDE_DIR}/NodeIntrospection.inc
       DEPENDS ${CMAKE_CURRENT_BINARY_DIR}/ASTNodeAPI.json
         ${CMAKE_CURRENT_SOURCE_DIR}/DumpTool/generate_cxx_src_locs.py

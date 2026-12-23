@@ -9,8 +9,14 @@
 #include "Utils/Utils.h"
 #include <windows.h>
 #include "ConsoleColor.h"
-#define _SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING
-#include <experimental\filesystem>
+#if defined(__has_include) && __has_include(<filesystem>)
+  #include <filesystem>
+  namespace fs = std::filesystem;
+#else
+  #define _SILENCE_EXPERIMENTAL_FILESYSTEM_DEPRECATION_WARNING
+  #include <experimental\filesystem>
+  namespace fs = std::experimental::filesystem;
+#endif
 
 using namespace std;
 using namespace Utils::System;
@@ -48,9 +54,9 @@ namespace Utils {
 		bool CreateFileWithDir(const char* filePath, FILE*& file)
 		{
 			string dir = GetDir(filePath);
-			bool exists = std::experimental::filesystem::exists(std::experimental::filesystem::v1::path(dir)) ?
+			bool exists = fs::exists(fs::path(dir)) ?
 			true : 
-			std::experimental::filesystem::create_directories(std::experimental::filesystem::v1::path(dir));
+			fs::create_directories(fs::path(dir));
 			
 			file = fopen(filePath, "wb");
             exists = file != NULL && exists;

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 2.8.10)
+cmake_minimum_required(VERSION 3.10)
 
 set(LLVM_LINK_COMPONENTS support)
 set(LLVM_USED_LIBS clangTooling clangBasic clangAST)
@@ -88,10 +88,20 @@ foreach(resource IN LISTS resource_list)
     source_group("Resource Files\\${resource_path}" FILES "${resource}")
 endforeach()
 
-add_custom_command(
-	TARGET SC-CL
-	PRE_BUILD
-	CMAKE_CURRENT_SOURCE_DIR "Include/Version/"
-	COMMAND "SC-CL_Version_Selector.exe"
-	COMMENT "Updating Version Number"
-)
+
+
+
+if(NOT MSVC OR MSVC_VERSION GREATER_EQUAL 1914)
+    target_compile_features(SC-CL PRIVATE cxx_std_17)
+endif()
+
+set(SC_CL_VERSION_SELECTOR "${CMAKE_CURRENT_SOURCE_DIR}/Include/Version/SC-CL_Version_Selector.exe")
+if(EXISTS "${SC_CL_VERSION_SELECTOR}")
+    add_custom_command(
+        TARGET SC-CL
+        PRE_BUILD
+        WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/Include/Version/"
+        COMMAND "${SC_CL_VERSION_SELECTOR}"
+        COMMENT "Updating Version Number"
+    )
+endif()
